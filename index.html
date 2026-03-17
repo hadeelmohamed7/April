@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Special Days Store</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#0f172a;
+color:white;
+text-align:center;
+direction:rtl;
+}
+
+header{
+padding:40px;
+font-size:35px;
+font-weight:bold;
+background:linear-gradient(90deg,#ff4d6d,#ff8fab);
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.card{
+background:#1e293b;
+border-radius:15px;
+padding:20px;
+}
+
+.day{
+font-size:26px;
+margin-bottom:10px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.disabled{
+background:#555;
+color:#aaa;
+cursor:not-allowed;
+}
+
+.special{
+background:#ff4d6d;
+color:white;
+font-weight:bold;
+}
+
+#cart{
+display:none;
+position:fixed;
+top:30%;
+left:50%;
+transform:translateX(-50%);
+background:#1e293b;
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,.5);
+}
+
+#party{
+display:none;
+background:#6b4226;
+min-height:100vh;
+padding:60px 20px;
+}
+
+.message{
+font-size:28px;
+line-height:1.9;
+max-width:800px;
+margin:auto;
+}
+
+.friend-img{
+margin-top:40px;
+}
+
+.friend-img img{
+width:260px;
+border-radius:20px;
+}
+
+.love{
+margin-top:20px;
+font-size:30px;
+color:#ffd1dc;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="shop">
+
+<header>متجر الأيام المميزة</header>
+
+<div class="container" id="days"></div>
+
+</div>
+
+<div id="cart">
+
+<h2>🎉 يوم مميز تم اختياره!</h2>
+<p>تمت إضافة يوم 13 أبريل</p>
+
+<button onclick="checkout()">Checkout</button>
+
+</div>
+
+<div id="party">
+
+<div class="message">
+الشهر دا ما شهر عادي ... دا الشهر ال اختارتو الدنيا عشان تهدي العالم اجمل هديه.
+وفي يوم 13 تحديدا... ربنا خلق اعظم انسانه واجمل روح وافضل صديقه عرفتها في حياتي .
+اليوم دا ما يوم عادي ولا عمرو ح يكون عادي لانو دا اليوم البقت فيهو الدنيا اجمل بوجدك..
+</div>
+
+<div class="friend-img">
+<img src="IMG_3707.jpg">
+<div class="love">❤️ Love you Shaylaa</div>
+</div>
+
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+const container=document.getElementById("days");
+
+for(let i=1;i<=30;i++){
+
+let card=document.createElement("div");
+card.className="card";
+
+let btn;
+
+if(i===13){
+btn=`<button class="special" onclick="addToCart()">Add to Cart</button>`;
+}else{
+btn=`<button class="disabled">غير متوفر</button>`;
+}
+
+card.innerHTML=`
+<div class="day">أبريل ${i}</div>
+${btn}
+`;
+
+container.appendChild(card);
+}
+
+function addToCart(){
+
+document.getElementById("cart").style.display="block";
+
+}
+
+function checkout(){
+
+document.getElementById("shop").style.display="none";
+document.getElementById("cart").style.display="none";
+document.getElementById("party").style.display="block";
+
+startFireworks();
+
+}
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function startFireworks(){
+
+setInterval(()=>{
+
+for(let i=0;i<120;i++){
+
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height/2,
+vx:(Math.random()-0.5)*6,
+vy:(Math.random()-0.5)*6,
+life:100
+});
+
+}
+
+},700);
+
+animate();
+
+}
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,index)=>{
+
+p.x+=p.vx;
+p.y+=p.vy;
+p.life--;
+
+ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+ctx.fillRect(p.x,p.y,3,3);
+
+if(p.life<=0){
+particles.splice(index,1);
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
